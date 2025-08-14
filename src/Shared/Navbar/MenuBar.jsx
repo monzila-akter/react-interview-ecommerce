@@ -1,4 +1,3 @@
-
 import { useContext, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { BiSolidDashboard } from "react-icons/bi";
@@ -11,6 +10,7 @@ import { IoSettingsSharp } from "react-icons/io5";
 import useHasAccess from "../../Hooks/useHasAccess";
 import { OrderContext } from "../../ContextAPIs/OrderProvider";
 import useSmallScreen from "../../Hooks/useSmallScreen";
+import { useCartCount } from "../../Page/Cart/Cart"; // Import the cart count hook
 
 const MenuBar = () => {
   const [selected, setSelected] = useState('');
@@ -18,7 +18,7 @@ const MenuBar = () => {
   const [hasAccess] = useHasAccess();
   const {setOpen} = useContext(OrderContext);
   const [isSmallScreen] = useSmallScreen();
-
+  const cartCount = useCartCount(); // Use the cart count hook
 
   useEffect(() => {
     setSelected(location.pathname);
@@ -30,8 +30,6 @@ const MenuBar = () => {
       setOpen(false)
     }
   };
-
-
 
   return (
     <div className="shadow-md bg-_white h-screen overflow-y-auto text-black p-pl_16px font_sans ">
@@ -57,17 +55,25 @@ const MenuBar = () => {
                   </span>
                 </Link>
               </li>
+              
               <li className={` px-pt_8px my-mt_4px hover:cursor-pointer hover:rounded-rounded_primary hover: duration-200  ${selected === '/cart' ? 'bg-bg_selected rounded-rounded_primary text-white hover:text-white font-medium hover:bg-bg_selected' : 'text-[#585c66] font-medium hover:text-[#585c66] hover:bg-slate-100 '}`}
                 onClick={() => handleClick('/cart')}>
                 <Link to='/cart' className="flex items-center gap-gap_6px py-pt_primary">
                   <span className="bg-bg_selected text-white p-pl_primary rounded-rounded_primary text-text_md">
                     <MdLibraryBooks />
                   </span>
-                  <span className="text-text_md font_sans font-medium ">
+                  <span className="text-text_md font_sans font-medium flex items-center gap-2">
                     Cart
+                    {/* Cart count badge */}
+                    {cartCount > 0 && (
+                      <span className="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full min-w-[20px] h-5 flex items-center justify-center">
+                        {cartCount}
+                      </span>
+                    )}
                   </span>
                 </Link>
               </li>
+              
               <li className={` px-pt_8px my-mt_4px hover:cursor-pointer hover:rounded-rounded_primary hover: duration-200  ${selected === '/checkout' ? 'bg-bg_selected rounded-rounded_primary text-white hover:text-white font-medium hover:bg-bg_selected' : 'text-[#585c66] font-medium hover:text-[#585c66] hover:bg-slate-100 '}`}
                 onClick={() => handleClick('/checkout')}>
                 <Link to='/checkout' className="flex items-center gap-gap_6px py-pt_primary">
@@ -120,8 +126,6 @@ const MenuBar = () => {
                 </a>
               </li>
 
-
-            
             </ul>
           </li>
    
@@ -196,4 +200,3 @@ const MenuBar = () => {
 };
 
 export default MenuBar;
-
